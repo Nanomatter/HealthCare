@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - HealthCare Portal</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #0d6efd 0%, #084298 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 30px 0;
+      }
+      .reg-card {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+      .reg-header {
+        background: linear-gradient(135deg, #198754, #146c43);
+        border-radius: 20px 20px 0 0;
+        padding: 30px;
+        text-align: center;
+        color: white;
+      }
+      .form-control,
+      .form-select {
+        border-radius: 8px;
+        padding: 10px 14px;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="card reg-card">
+            <div class="reg-header">
+              <i class="fas fa-user-plus fa-3x mb-3"></i>
+              <h4 class="fw-bold mb-1">Create Account</h4>
+              <p class="opacity-75 mb-0">Join HealthCare Portal</p>
+            </div>
+            <div class="card-body p-4">
+              <form method="post">
+                {% csrf_token %}
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Username *</label>
+                    <input type="text" name="username" class="form-control" required value="{{ form.username.value|default:'' }}" />
+                    {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors }}</div>{% endif %}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Role *</label>
+                    <select name="role" class="form-select" required>
+                      {% for val,label in form.fields.role.choices %}
+                        <option value="{{ val }}" {% if form.role.value == val %}selected{% endif %}>{{ label }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">First Name *</label>
+                    <input type="text" name="first_name" class="form-control" required value="{{ form.first_name.value|default:'' }}" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Last Name *</label>
+                    <input type="text" name="last_name" class="form-control" required value="{{ form.last_name.value|default:'' }}" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Email *</label>
+                    <input type="email" name="email" class="form-control" required value="{{ form.email.value|default:'' }}" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{ form.phone.value|default:'' }}" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Password *</label>
+                    <input type="password" name="password1" class="form-control" required />
+                    {% if form.password1.errors %}<div class="text-danger small">{{ form.password1.errors }}</div>{% endif %}
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold">Confirm Password *</label>
+                    <input type="password" name="password2" class="form-control" required />
+                    {% if form.password2.errors %}<div class="text-danger small">{{ form.password2.errors }}</div>{% endif %}
+                  </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                  <div class="alert alert-danger mt-3">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-success w-100 mt-4">
+                  <i class="fas fa-check me-2"></i>Create Account
+                </button>
+              </form>
+
+              <hr />
+              <p class="text-center mb-0 text-muted">
+                Already have an account?
+                <a href="{% url 'login' %}" class="text-primary fw-semibold">Login</a>
+              </p>
+              <p class="text-center mb-0 mt-2">
+                <a href="{% url 'home' %}" class="text-muted small">
+                  <i class="fas fa-arrow-left me-1"></i>Back to Home
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+

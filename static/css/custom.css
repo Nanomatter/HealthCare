@@ -1,0 +1,63 @@
+/* Custom overrides for HealthCare Portal */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  padding: 9px 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+.badge-status-scheduled {
+  background: #0dcaf0;
+  color: #000;
+}
+.badge-status-confirmed {
+  background: #198754;
+  color: #fff;
+}
+.badge-status-completed {
+  background: #6c757d;
+  color: #fff;
+}
+.badge-status-cancelled {
+  background: #dc3545;
+  color: #fff;
+}
+.badge-status-no_show {
+  background: #ffc107;
+  color: #000;
+}
+
+.table-hover tbody tr:hover {
+  background: #f0f7ff;
+}
+
+.low-stock {
+  background-color: #fff8e1 !important;
+}
+.expired {
+  background-color: #fdecea !important;
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .btn,
+  nav {
+    display: none !important;
+  }
+  .main-content {
+    margin-left: 0 !important;
+  }
+}
+

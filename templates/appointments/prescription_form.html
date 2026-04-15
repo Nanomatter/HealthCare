@@ -1,0 +1,72 @@
+{% extends 'base/base.html' %}
+{% block title %}Add Prescription{% endblock %}
+{% block page_title %}Add Prescription{% endblock %}
+{% block content %}
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 px-4">
+      <i class="fas fa-prescription text-success me-2"></i>
+      Add Prescription for <strong>{{ appointment.patient }}</strong>
+      <small class="text-muted ms-2">({{ appointment.appointment_date }} with {{ appointment.doctor }})</small>
+    </div>
+    <div class="card-body p-4">
+      <form method="post">
+        {% csrf_token %}
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Valid Until</label>
+            {{ p_form.valid_until }}
+          </div>
+          <div class="col-md-12">
+            <label class="form-label fw-semibold">Prescription Notes</label>
+            {{ p_form.notes }}
+          </div>
+        </div>
+
+        <h6 class="fw-bold mb-3"><i class="fas fa-pills me-2 text-primary"></i>Medicines</h6>
+
+        {{ items_formset.management_form }}
+        <div class="vstack gap-3">
+          {% for f in items_formset %}
+            <div class="card p-3 bg-light border-0">
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Medicine Name *</label>
+                  {{ f.medicine_name }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Dosage</label>
+                  {{ f.dosage }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Frequency</label>
+                  {{ f.frequency }}
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small fw-semibold">Duration</label>
+                  {{ f.duration }}
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small fw-semibold">Instructions</label>
+                  {{ f.instructions }}
+                </div>
+              </div>
+              <div class="form-check mt-2">
+                {{ f.DELETE }}
+                <label class="form-check-label small">Delete this row</label>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-success"><i class="fas fa-save me-2"></i>Save Prescription</button>
+          <a href="{% url 'appointment_detail' appointment.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+        <div class="text-muted small mt-3">
+          Tip: to add more rows, increase the formset “extra” in `appointments/forms.py`.
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+

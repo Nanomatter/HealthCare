@@ -1,0 +1,99 @@
+{% extends 'base/base.html' %}
+{% block title %}Appointment Detail{% endblock %}
+{% block page_title %}Appointment Detail{% endblock %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 px-4 fw-bold">
+          <i class="fas fa-calendar-check text-warning me-2"></i>Appointment
+        </div>
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="text-muted small">Patient</div>
+              <div class="fw-semibold">{{ appointment.patient }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Doctor</div>
+              <div class="fw-semibold">{{ appointment.doctor }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Date & Time</div>
+              <div class="fw-semibold">{{ appointment.appointment_date }} {{ appointment.appointment_time }}</div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Status</div>
+              <div><span class="badge badge-status-{{ appointment.status }}">{{ appointment.get_status_display }}</span></div>
+            </div>
+            <div class="col-md-6">
+              <div class="text-muted small">Type</div>
+              <div class="fw-semibold">{{ appointment.get_appointment_type_display }}</div>
+            </div>
+            {% if appointment.follow_up_date %}
+              <div class="col-md-6">
+                <div class="text-muted small">Follow-up</div>
+                <div class="fw-semibold">{{ appointment.follow_up_date }}</div>
+              </div>
+            {% endif %}
+            {% if appointment.reason %}
+              <div class="col-12">
+                <div class="text-muted small">Reason</div>
+                <div>{{ appointment.reason }}</div>
+              </div>
+            {% endif %}
+            {% if appointment.notes %}
+              <div class="col-12">
+                <div class="text-muted small">Notes</div>
+                <div class="text-muted">{{ appointment.notes }}</div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-white py-3 px-4 fw-bold">
+          <i class="fas fa-prescription text-success me-2"></i>Prescription
+        </div>
+        <div class="card-body p-4">
+          {% if prescription %}
+            <div class="text-muted small">Notes</div>
+            <div class="mb-3">{{ prescription.notes|default:"-" }}</div>
+            <div class="text-muted small mb-2">Medicines</div>
+            <ul class="list-group">
+              {% for item in prescription.items.all %}
+                <li class="list-group-item">
+                  <div class="fw-semibold">{{ item.medicine_name }}</div>
+                  <div class="text-muted small">
+                    {{ item.dosage }} {{ item.frequency }} {{ item.duration }} {{ item.instructions }}
+                  </div>
+                </li>
+              {% empty %}
+                <li class="list-group-item text-muted">No items</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="text-muted">No prescription yet.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 px-4 fw-bold"><i class="fas fa-tools me-2"></i>Actions</div>
+        <div class="card-body">
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'appointment_update' appointment.pk %}" class="btn btn-outline-warning"><i class="fas fa-edit me-1"></i>Edit</a>
+            {% if not prescription %}
+              <a href="{% url 'add_prescription' appointment.pk %}" class="btn btn-outline-success"><i class="fas fa-prescription me-1"></i>Add Prescription</a>
+            {% endif %}
+            <a href="{% url 'appointment_list' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+            <a href="{% url 'appointment_delete' appointment.pk %}" class="btn btn-outline-danger"><i class="fas fa-trash me-1"></i>Delete</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

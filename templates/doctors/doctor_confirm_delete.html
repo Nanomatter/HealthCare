@@ -1,0 +1,20 @@
+{% extends 'base/base.html' %}
+{% block title %}Deactivate Doctor{% endblock %}
+{% block page_title %}Deactivate Doctor{% endblock %}
+{% block content %}
+  <div class="card border-0 shadow-sm" style="max-width:520px;margin:auto;">
+    <div class="card-header bg-danger text-white py-3 px-4 fw-bold">
+      <i class="fas fa-exclamation-triangle me-2"></i>Confirm
+    </div>
+    <div class="card-body p-4 text-center">
+      <h5>Deactivate <strong>{{ doctor }}</strong>?</h5>
+      <p class="text-muted">This hides the doctor from the active list (soft delete).</p>
+      <form method="post" class="d-flex justify-content-center gap-3 mt-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger"><i class="fas fa-ban me-2"></i>Deactivate</button>
+        <a href="{% url 'doctor_detail' doctor.pk %}" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
